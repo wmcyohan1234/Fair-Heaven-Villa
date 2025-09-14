@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fair Heaven Villa Chilaw - Luxury Beachfront Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #3498db;
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            /* width: 200px; */
+            /* height: 80px; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            /* border: 2px dashed #3498db; */
+            color: #3498db;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .logo img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Facilities Section */
+        .facilities {
+            background: #f1f8ff;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .facility-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .facility-icon {
+            background: #3498db;
+            color: white;
+            font-size: 2rem;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .facility-content {
+            padding: 20px;
+        }
+
+        .facility-content h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        /* Reviews Section */
+        .reviews-container {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scrollbar-width: thin;
+        }
+
+        .review-card {
+            flex: 0 0 350px;
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #ddd;
+            margin-right: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #777;
+        }
+
+        .reviewer-info h4 {
+            color: #2c3e50;
+        }
+
+        .reviewer-info p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            color: #555;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .stars {
+            color: #f39c12;
+            margin-top: 10px;
+        }
+
+        /* Attractions Section */
+        .attractions {
+            background: #f9f9f9;
+        }
+
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .attraction-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .attraction-image {
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 1.2rem;
+        }
+
+        .attraction-content {
+            padding: 20px;
+        }
+
+        .attraction-content h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: #3498db;
+        }
+
+        .footer-column p,
+        .footer-column a {
+            margin-bottom: 10px;
+            display: block;
+            color: #ecf0f1;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            color: #3498db;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #3498db;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .review-card {
+                flex: 0 0 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <!-- Replaceable Logo -->
+                <!-- <span>Fair Heaven Villa Logo</span> -->
+                <img src="res/logo.png" alt="Fair Heaven Villa Logo">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#facilities">Facilities</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#attractions">Attractions</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Fair Heaven Villa Chilaw</h1>
+            <p>Experience luxury and comfort in the heart of Chilaw with breathtaking ocean views and world-class
+                amenities.</p>
+            <a href="#contact" class="btn">Book Your Stay</a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Fair Heaven Villa Chilaw is a premier beachfront hotel located in the picturesque coastal town of
+                        Chilaw, Sri Lanka. Established in 2010, we have been providing exceptional hospitality and
+                        memorable experiences to travelers from around the world.</p>
+                    <p>Our villa combines traditional Sri Lankan charm with modern comforts, offering a tranquil retreat
+                        for those seeking relaxation and adventure alike. With direct access to pristine beaches and
+                        surrounded by rich cultural heritage, Fair Heaven Villa is the perfect destination for your next
+                        getaway.</p>
+                    <p>Our dedicated staff is committed to ensuring your stay is comfortable, enjoyable, and truly
+                        unforgettable. We take pride in our personalized service and attention to detail that keeps our
+                        guests returning year after year.</p>
+                </div>
+                <div class="about-image">
+                    <img src="res/aboutImg.jpeg" alt="Fair Heaven Villa">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="facilities">
+        <div class="container">
+            <h2>Our Facilities</h2>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>24/7 Reception</h3>
+                        <p>Our friendly staff is available round the clock to assist you with any needs during your
+                            stay.</p>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Free Parking</h3>
+                        <p>Complimentary secure parking available on premises for all our guests.</p>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Dine In</h3>
+                        <p>Enjoy delicious local and international cuisine at our in-house restaurant with ocean views.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Safe Lockers</h3>
+                        <p>Keep your valuables secure with our complimentary safety deposit boxes.</p>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>High-Speed WiFi</h3>
+                        <p>Stay connected with complimentary high-speed internet access throughout the property.</p>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Transport Services</h3>
+                        <p>Airport pickup and drop-off services available, along with tour transportation arrangements.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Entertainment</h3>
+                        <p>Flat-screen TVs with satellite channels in all rooms for your entertainment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2>Our Well Wishers</h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-img">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>From United Kingdom</p>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        <p>"We had an amazing stay at Fair Heaven Villa. The staff went above and beyond to make our
+                            anniversary special. The ocean view room was breathtaking!"</p>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-img">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>Mark and Lisa</h4>
+                            <p>From Australia</p>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        <p>"The perfect blend of comfort and authentic Sri Lankan hospitality. The food was exceptional,
+                            and the beach access made our vacation unforgettable."</p>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-img">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>Robert Chen</h4>
+                            <p>From Singapore</p>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        <p>"I travel frequently for business, and Fair Heaven Villa is now my preferred choice in
+                            Chilaw. The WiFi is reliable, and the staff are incredibly helpful."</p>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-img">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="reviewer-info">
+                            <h4>Priya Sharma</h4>
+                            <p>From India</p>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        <p>"We loved our family vacation here! The kids enjoyed the beach, and we appreciated the safe
+                            environment and helpful tour recommendations."</p>
+                    </div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attractions Section -->
+    <section id="attractions" class="attractions">
+        <div class="container">
+            <h2>Around Us - Attractions</h2>
+            <div class="attractions-grid">
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        Munneswaram Temple
+                    </div>
+                    <div class="attraction-content">
+                        <h3>Munneswaram Temple</h3>
+                        <p>One of the five ancient Ishwaram temples dedicated to Lord Shiva, located just 5km from the
+                            hotel.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        Chilaw Beach
+                    </div>
+                    <div class="attraction-content">
+                        <h3>Chilaw Beach</h3>
+                        <p>Pristine sandy beaches perfect for sunset walks, located just steps away from our property.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        Wilpattu National Park
+                    </div>
+                    <div class="attraction-content">
+                        <h3>Wilpattu National Park</h3>
+                        <p>Experience wildlife safari and spot leopards, elephants, and numerous bird species.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        Dutch Lake
+                    </div>
+                    <div class="attraction-content">
+                        <h3>Dutch Lake</h3>
+                        <p>A historic reservoir built during the Dutch colonial period, ideal for bird watching.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        Anawilundawa Sanctuary
+                    </div>
+                    <div class="attraction-content">
+                        <h3>Anawilundawa Sanctuary</h3>
+                        <p>Ramsar wetland site with rich biodiversity, perfect for nature enthusiasts.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="attraction-image">
+                        Crab Museum
+                    </div>
+                    <div class="attraction-content">
+                        <h3>Crab Museum</h3>
+                        <p>Unique museum showcasing the fishing heritage and marine life of the region.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Fair Heaven Villa</h3>
+                    <p>Experience luxury and comfort in the heart of Chilaw with breathtaking ocean views and
+                        world-class amenities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beach Road, Chilaw, Sri Lanka</p>
+                    <p><i class="fas fa-phone"></i> +94 32 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@fairheavenvilla.com</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#about">About Us</a>
+                    <a href="#facilities">Facilities</a>
+                    <a href="#reviews">Guest Reviews</a>
+                    <a href="#attractions">Local Attractions</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for special offers and updates.</p>
+                    <form>
+                        <input type="email" placeholder="Your Email"
+                            style="padding: 10px; width: 100%; margin-bottom: 10px; border-radius: 5px; border: none;">
+                        <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 Fair Heaven Villa Chilaw. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script for smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
